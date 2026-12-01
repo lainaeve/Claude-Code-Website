@@ -75,19 +75,24 @@
     .section-label-rule { flex: 1; height: 1px; background: rgba(44,36,32,0.1); }
 
     /* REEL SECTION */
-    .reel-section { max-width: 1100px; margin: 0 auto; padding: 0 2rem 5rem; }
-    .reel-embed { width: 100%; background: #2C2420; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .reel-section { max-width: 1000px; margin: 0 auto; padding: 0 2rem 5rem; }
+    .reels-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .reel-item { display: flex; flex-direction: column; }
+    .reel-embed { width: 100%; background: #fff; position: relative; overflow: hidden; display: flex; align-items: flex-start; justify-content: center; }
     .project-video { display: flex; justify-content: center; width: 100%; }
     .project-video iframe {
       aspect-ratio: 9/16;
-      max-height: 85vh;
-      width: 400px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 340px;
       display: block;
       border-radius: 8px;
       border: none;
     }
-    .reel-caption { margin-top: 1rem; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.92rem; color: #8B7D6B; letter-spacing: 0.02em; }
+    .reel-caption { margin-top: 0.75rem; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.88rem; color: #8B7D6B; letter-spacing: 0.02em; text-align: center; }
+    @media (max-width: 600px) {
+      .reels-pair { grid-template-columns: 1fr; }
+      .project-video iframe { max-width: 100%; border-radius: 0; }
+    }
 
     /* PROJECT NAV */
     .project-nav { border-top: 1px solid rgba(44,36,32,0.08); display: grid; grid-template-columns: 1fr 1fr; }
@@ -112,7 +117,6 @@
       .project-intro { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem 3rem; }
       .project-nav { grid-template-columns: 1fr; }
       .project-nav-item:last-child { border-left: none; border-top: 1px solid rgba(44,36,32,0.08); text-align: left; align-items: flex-start; }
-      .project-video iframe { width: 100%; border-radius: 0; max-height: 90vh; }
     }
     @media (max-width: 779px) {
       .nav-toggle { display: block; }
@@ -182,34 +186,33 @@
 
   <section class="reel-section">
     <div class="section-label reveal">
-      <span class="section-label-text">Cinematic Reel</span>
+      <span class="section-label-text">Cinematic Reels</span>
       <div class="section-label-rule"></div>
     </div>
-    <div class="reel-embed reveal">
-      <div class="project-video">
-        <iframe
-          src="https://www.instagram.com/reel/DcQ-qyEoV-l/embed/"
-          allowfullscreen scrolling="no" allowtransparency
-        ></iframe>
+    <div class="reels-pair reveal">
+      <div class="reel-item">
+        <div class="reel-embed">
+          <div class="project-video">
+            <iframe
+              src="https://www.instagram.com/reel/DcQ-qyEoV-l/embed/"
+              allowfullscreen scrolling="no" allowtransparency
+            ></iframe>
+          </div>
+        </div>
+        <p class="reel-caption">Cinematic property reel &middot; Lodges on Vashon, WA</p>
+      </div>
+      <div class="reel-item">
+        <div class="reel-embed">
+          <div class="project-video">
+            <iframe
+              src="https://www.instagram.com/reel/Db8vsFVI_69/embed/"
+              allowfullscreen scrolling="no" allowtransparency
+            ></iframe>
+          </div>
+        </div>
+        <p class="reel-caption">Vashon Island, Washington</p>
       </div>
     </div>
-    <p class="reel-caption reveal">Cinematic property reel &middot; Lodges on Vashon, WA</p>
-  </section>
-
-  <section class="reel-section">
-    <div class="section-label reveal">
-      <span class="section-label-text">More Footage</span>
-      <div class="section-label-rule"></div>
-    </div>
-    <div class="reel-embed reveal">
-      <div class="project-video">
-        <iframe
-          src="https://www.instagram.com/reel/Db8vsFVI_69/embed/"
-          allowfullscreen scrolling="no" allowtransparency
-        ></iframe>
-      </div>
-    </div>
-    <p class="reel-caption reveal">Vashon Island, Washington</p>
   </section>
 
   <nav class="project-nav">
