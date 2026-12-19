@@ -91,6 +91,20 @@
       .nav-links a { display: block; padding: 1rem 2rem; border-bottom: 1px solid rgba(44,36,32,0.06); }
       .site-nav { position: relative; }
     }
+    /* ── CAROUSEL ── */
+    .carousel-wrapper { max-width: 540px; margin: 0 auto; }
+    .reel-carousel { display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
+    .carousel-window { flex: 1; min-width: 0; }
+    .carousel-slide { display: none; }
+    .carousel-slide.active { display: block; }
+    .carousel-reel { background: #fff; border-radius: 8px; overflow: hidden; }
+    .carousel-reel iframe, .carousel-reel video { display: block; width: 100%; aspect-ratio: 9/16; border: none; }
+    .carousel-btn { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(44,36,32,0.25); background: none; cursor: pointer; font-size: 1.1rem; color: #2C2420; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease, border-color 0.3s ease; }
+    .carousel-btn:hover { background: rgba(44,36,32,0.06); border-color: rgba(44,36,32,0.5); }
+    .carousel-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.25rem; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(44,36,32,0.18); border: none; cursor: pointer; padding: 0; transition: background 0.3s ease, transform 0.2s ease; }
+    .dot.active { background: #8B7D6B; transform: scale(1.35); }
+    .carousel-counter { font-family: 'Raleway', sans-serif; font-style: normal; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; color: rgba(139,125,107,0.6); }
   </style>
 </head>
 <body>
@@ -138,51 +152,54 @@
   </section>
 
   <section class="reel-section">
-    <div class="section-label reveal"><span class="section-label-text">Reel 1</span><div class="section-label-rule"></div></div>
-    <div class="reel-embed reveal"><div class="project-video">
-      <iframe src="https://drive.google.com/file/d/1E0L0Xwm4CMpOhA5PosoUPBB_S45x6dtE/preview" allow="autoplay" allowfullscreen></iframe>
-    </div></div>
-    <p class="reel-caption reveal">Chestnut Cottage at Haven &middot; Lake Steilacoom, WA</p>
-  </section>
-
-  <section class="reel-section">
-    <div class="section-label reveal"><span class="section-label-text">Reel 2</span><div class="section-label-rule"></div></div>
-    <div class="reel-embed reveal"><div class="project-video">
-      <iframe src="https://drive.google.com/file/d/1julGF92jjBrdp-T_q_z314Zm-il5pnZc/preview" allow="autoplay" allowfullscreen></iframe>
-    </div></div>
-    <p class="reel-caption reveal">Chestnut Cottage at Haven &middot; Lake Steilacoom, WA</p>
-  </section>
-
-  <section class="reel-section">
-    <div class="section-label reveal"><span class="section-label-text">Reel 3</span><div class="section-label-rule"></div></div>
-    <div class="reel-embed reveal"><div class="project-video">
-      <iframe src="https://drive.google.com/file/d/1R2JDDkM58kzmSRBfJ-hW-BQFnXlOEAvx/preview" allow="autoplay" allowfullscreen></iframe>
-    </div></div>
-    <p class="reel-caption reveal">Chestnut Cottage at Haven &middot; Lake Steilacoom, WA</p>
-  </section>
-
-  <section class="reel-section">
-    <div class="section-label reveal"><span class="section-label-text">Reel 4</span><div class="section-label-rule"></div></div>
-    <div class="reel-embed reveal"><div class="project-video">
-      <iframe src="https://drive.google.com/file/d/1La21yQipEjvVUeyLzxQxoDY-BkbjDPLI/preview" allow="autoplay" allowfullscreen></iframe>
-    </div></div>
-    <p class="reel-caption reveal">Chestnut Cottage at Haven &middot; Lake Steilacoom, WA</p>
-  </section>
-
-  <section class="reel-section">
-    <div class="section-label reveal"><span class="section-label-text">Reel 5</span><div class="section-label-rule"></div></div>
-    <div class="reel-embed reveal"><div class="project-video">
-      <iframe src="https://drive.google.com/file/d/1nEG4g06sF0qMSj-UQHCBRjIgVQUR3hI3/preview" allow="autoplay" allowfullscreen></iframe>
-    </div></div>
-    <p class="reel-caption reveal">Chestnut Cottage at Haven &middot; Lake Steilacoom, WA</p>
-  </section>
-
-  <section class="reel-section">
-    <div class="section-label reveal"><span class="section-label-text">Reel 6</span><div class="section-label-rule"></div></div>
-    <div class="reel-embed reveal"><div class="project-video">
-      <iframe src="https://drive.google.com/file/d/1txzB8oBsmjFvju2t-27nkwdqTqq773KO/preview" allow="autoplay" allowfullscreen></iframe>
-    </div></div>
-    <p class="reel-caption reveal">Chestnut Cottage at Haven &middot; Lake Steilacoom, WA</p>
+    <div class="section-label reveal"><span class="section-label-text">The Reels</span><div class="section-label-rule"></div></div>
+    <div class="carousel-wrapper reveal">
+      <div class="reel-carousel">
+        <button class="carousel-btn carousel-prev" aria-label="Previous reel">&#8592;</button>
+        <div class="carousel-window">
+          <div class="carousel-slide active">
+            <div class="carousel-reel">
+              <iframe data-src="https://drive.google.com/file/d/1E0L0Xwm4CMpOhA5PosoUPBB_S45x6dtE/preview" allow="autoplay" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="carousel-reel">
+              <iframe data-src="https://drive.google.com/file/d/1julGF92jjBrdp-T_q_z314Zm-il5pnZc/preview" allow="autoplay" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="carousel-reel">
+              <iframe data-src="https://drive.google.com/file/d/1R2JDDkM58kzmSRBfJ-hW-BQFnXlOEAvx/preview" allow="autoplay" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="carousel-reel">
+              <iframe data-src="https://drive.google.com/file/d/1La21yQipEjvVUeyLzxQxoDY-BkbjDPLI/preview" allow="autoplay" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="carousel-reel">
+              <iframe data-src="https://drive.google.com/file/d/1nEG4g06sF0qMSj-UQHCBRjIgVQUR3hI3/preview" allow="autoplay" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="carousel-reel">
+              <iframe data-src="https://drive.google.com/file/d/1txzB8oBsmjFvju2t-27nkwdqTqq773KO/preview" allow="autoplay" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn carousel-next" aria-label="Next reel">&#8594;</button>
+      </div>
+      <div class="carousel-dots">
+        <button class="dot active" aria-label="Reel 1"></button>
+        <button class="dot" aria-label="Reel 2"></button>
+        <button class="dot" aria-label="Reel 3"></button>
+        <button class="dot" aria-label="Reel 4"></button>
+        <button class="dot" aria-label="Reel 5"></button>
+        <button class="dot" aria-label="Reel 6"></button>
+      </div>
+      <p class="reel-caption">Chestnut Cottage at Haven &middot; Lake Steilacoom, WA &nbsp;<span class="carousel-counter">1 / 6</span></p>
+    </div>
   </section>
 
   <nav class="project-nav">
@@ -208,6 +225,37 @@
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    // Reel carousel
+    document.querySelectorAll('.carousel-wrapper').forEach(function(wrapper) {
+      var slides = Array.from(wrapper.querySelectorAll('.carousel-slide'));
+      var dots = Array.from(wrapper.querySelectorAll('.dot'));
+      var counter = wrapper.querySelector('.carousel-counter');
+      var current = 0;
+      var total = slides.length;
+      var firstIframe = slides[0].querySelector('iframe[data-src]');
+      if (firstIframe) firstIframe.src = firstIframe.dataset.src;
+      function goTo(index) {
+        var old = slides[current];
+        var oldIframe = old.querySelector('iframe');
+        var oldVideo = old.querySelector('video');
+        if (oldIframe) oldIframe.src = '';
+        if (oldVideo) oldVideo.pause();
+        old.classList.remove('active');
+        if (dots[current]) dots[current].classList.remove('active');
+        current = ((index % total) + total) % total;
+        var next = slides[current];
+        var nextIframe = next.querySelector('iframe[data-src]');
+        var nextVideo = next.querySelector('video');
+        if (nextIframe) nextIframe.src = nextIframe.dataset.src;
+        if (nextVideo) nextVideo.play().catch(function(){});
+        next.classList.add('active');
+        if (dots[current]) dots[current].classList.add('active');
+        if (counter) counter.textContent = (current + 1) + ' / ' + total;
+      }
+      wrapper.querySelector('.carousel-prev').addEventListener('click', function() { goTo(current - 1); });
+      wrapper.querySelector('.carousel-next').addEventListener('click', function() { goTo(current + 1); });
+      dots.forEach(function(dot, i) { dot.addEventListener('click', function() { goTo(i); }); });
+    });
   </script>
 </body>
 </html>

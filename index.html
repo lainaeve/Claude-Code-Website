@@ -385,6 +385,24 @@
   img[loading="lazy"].loaded {
     opacity: 1;
   }
+
+  /* ── FEATURED REELS ── */
+  .featured-reels { padding: 2rem 2rem 5rem; }
+  /* ── CAROUSEL ── */
+  .carousel-wrapper { max-width: 540px; margin: 0 auto; }
+  .reel-carousel { display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
+  .carousel-window { flex: 1; min-width: 0; }
+  .carousel-slide { display: none; }
+  .carousel-slide.active { display: block; }
+  .carousel-reel { background: #fff; border-radius: 8px; overflow: hidden; }
+  .carousel-reel iframe, .carousel-reel video { display: block; width: 100%; aspect-ratio: 9/16; border: none; }
+  .carousel-caption { margin-top: 1rem; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.92rem; color: #8B7D6B; letter-spacing: 0.02em; }
+  .carousel-btn { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(44,36,32,0.25); background: none; cursor: pointer; font-size: 1.1rem; color: #2C2420; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease, border-color 0.3s ease; }
+  .carousel-btn:hover { background: rgba(44,36,32,0.06); border-color: rgba(44,36,32,0.5); }
+  .carousel-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.25rem; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(44,36,32,0.18); border: none; cursor: pointer; padding: 0; transition: background 0.3s ease, transform 0.2s ease; }
+  .dot.active { background: #8B7D6B; transform: scale(1.35); }
+  .carousel-counter { font-family: 'Raleway', sans-serif; font-style: normal; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; color: rgba(139,125,107,0.6); }
   </style>
 </head>
 <body>
@@ -431,6 +449,46 @@
           <li>Social-ready content designed to make guests feel your space before they book.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- FEATURED REELS -->
+  <section class="featured-reels">
+    <h2 class="section-title reveal">Featured Reels</h2>
+    <div class="carousel-wrapper reveal">
+      <div class="reel-carousel">
+        <button class="carousel-btn carousel-prev" aria-label="Previous reel">&#8592;</button>
+        <div class="carousel-window">
+          <div class="carousel-slide active" data-caption="Joshua Tree Retreat &middot; High Desert, CA">
+            <div class="carousel-reel">
+              <video autoplay muted loop playsinline><source src="./images/joshua-tree/videos/jt-reel-1.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="carousel-slide" data-caption="Joshua Tree Retreat &middot; High Desert, CA">
+            <div class="carousel-reel">
+              <video muted loop playsinline><source src="./images/joshua-tree/videos/jt-reel-2.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div class="carousel-slide" data-caption="Lodges on Vashon &middot; Vashon Island, WA">
+            <div class="carousel-reel">
+              <iframe data-src="https://www.instagram.com/reel/DcQ-qyEoV-l/embed/" scrolling="no" frameborder="0" allowtransparency="true" allow="encrypted-media" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="carousel-slide" data-caption="Lodges on Vashon &middot; Vashon Island, WA">
+            <div class="carousel-reel">
+              <iframe data-src="https://www.instagram.com/reel/Db8vsFVI_69/embed/" scrolling="no" frameborder="0" allowtransparency="true" allow="encrypted-media" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn carousel-next" aria-label="Next reel">&#8594;</button>
+      </div>
+      <div class="carousel-dots">
+        <button class="dot active" aria-label="Reel 1"></button>
+        <button class="dot" aria-label="Reel 2"></button>
+        <button class="dot" aria-label="Reel 3"></button>
+        <button class="dot" aria-label="Reel 4"></button>
+      </div>
+      <p class="carousel-caption"><span class="carousel-caption-label">Joshua Tree Retreat &middot; High Desert, CA</span> &nbsp;<span class="carousel-counter">1 / 4</span></p>
     </div>
   </section>
 
@@ -496,6 +554,40 @@
       });
     }, { threshold: 0.15 });
     reveals.forEach(el => observer.observe(el));
+
+    // Reel carousel
+    document.querySelectorAll('.carousel-wrapper').forEach(function(wrapper) {
+      var slides = Array.from(wrapper.querySelectorAll('.carousel-slide'));
+      var dots = Array.from(wrapper.querySelectorAll('.dot'));
+      var counter = wrapper.querySelector('.carousel-counter');
+      var captionLabel = wrapper.querySelector('.carousel-caption-label');
+      var current = 0;
+      var total = slides.length;
+      var firstVideo = slides[0].querySelector('video');
+      if (firstVideo) firstVideo.play().catch(function(){});
+      function goTo(index) {
+        var old = slides[current];
+        var oldIframe = old.querySelector('iframe');
+        var oldVideo = old.querySelector('video');
+        if (oldIframe) oldIframe.src = '';
+        if (oldVideo) oldVideo.pause();
+        old.classList.remove('active');
+        if (dots[current]) dots[current].classList.remove('active');
+        current = ((index % total) + total) % total;
+        var next = slides[current];
+        var nextIframe = next.querySelector('iframe[data-src]');
+        var nextVideo = next.querySelector('video');
+        if (nextIframe) nextIframe.src = nextIframe.dataset.src;
+        if (nextVideo) nextVideo.play().catch(function(){});
+        next.classList.add('active');
+        if (dots[current]) dots[current].classList.add('active');
+        if (counter) counter.textContent = (current + 1) + ' / ' + total;
+        if (captionLabel && next.dataset.caption) captionLabel.innerHTML = next.dataset.caption;
+      }
+      wrapper.querySelector('.carousel-prev').addEventListener('click', function() { goTo(current - 1); });
+      wrapper.querySelector('.carousel-next').addEventListener('click', function() { goTo(current + 1); });
+      dots.forEach(function(dot, i) { dot.addEventListener('click', function() { goTo(i); }); });
+    });
   </script>
   <script>
   document.addEventListener('DOMContentLoaded', function() {
